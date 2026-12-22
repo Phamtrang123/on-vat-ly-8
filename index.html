@@ -1,0 +1,341 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn tập Vật Lý 8</title>
+<meta name="claude:search" content="Bài ôn tập Vật Lý lớp 8 gồm trắc nghiệm nhiều lựa chọn, đúng sai, trả lời ngắn và tự luận về moment lực, đòn bẩy, khối lượng riêng, áp suất và lực đẩy Ác-si-mét. Nhập tên, lọc theo dạng bài, tùy chọn trộn đáp án, bấm Submit để chấm điểm và xem lời giải từng câu. Có thể làm lại nhiều lần. Header đỏ đậm, dùng được trên điện thoại.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<style>
+/* Layout: full-width dark red masthead, one reading column of sections, fixed status bar at the bottom. */
+:root{
+  --bg:#F4F2F2; --surface:#FFFFFF; --ink:#211B1C; --muted:#6B5F61; --line:#DED7D8;
+  --red:#8A1220; --red-ink:#FFFFFF; --red-soft:#F7E4E6; --hdr:#7A0F1C;
+  --ok:#1B7A43; --ok-soft:#E1F3E8; --bad:#B5342A; --bad-soft:#FBE6E3;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161112; --surface:#211A1B; --ink:#F1E9EA; --muted:#B3A5A8; --line:#3A2F31;
+    --red:#E0606F; --red-ink:#2A0709; --red-soft:#3C1D21; --hdr:#5E0B15;
+    --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161112; --surface:#211A1B; --ink:#F1E9EA; --muted:#B3A5A8; --line:#3A2F31;
+  --red:#E0606F; --red-ink:#2A0709; --red-soft:#3C1D21; --hdr:#5E0B15;
+  --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+sup{font-size:.7em;line-height:0}sub{font-size:.7em;line-height:0}
+.hero{background:var(--hdr);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.05;margin:0;letter-spacing:-.015em}
+.hero p{margin:10px 0 0;max-width:46ch;color:#F6DADD;font-size:1rem}
+.hero .tag{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:#F6DADD;margin:0 0 8px}
+.page{display:flex;flex-direction:column;gap:16px;padding-top:18px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+label.fl{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.text{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.text:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.err{color:var(--bad);font-size:.88rem;margin:6px 0 0;font-weight:600}
+.fgroup{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.fchip:hover{border-color:var(--red)}
+.fchip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.fchip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.check b{display:block;font-weight:600}
+.check small{display:block;color:var(--muted);font-size:.85rem}
+.summary{border-color:var(--red)}
+.summary .who{font-size:.85rem;color:var(--muted);margin:0}
+.summary .score{font-family:var(--font-display);font-size:2.8rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.summary .score span{font-size:1.1rem;color:var(--muted);font-weight:600}
+.break{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.break div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.break b{display:block;font-size:1.15rem}
+.sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec h2{font-family:var(--font-display);font-size:1.35rem;margin:10px 0 0;line-height:1.2;text-wrap:balance}
+.sec .hint{margin:-6px 0 0;color:var(--muted);font-size:.9rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.q .no{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.q .stem{margin:4px 0 12px;font-weight:500;overflow-wrap:anywhere}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}.q.skip{border-color:var(--bad);border-style:dashed}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0}
+.opt:hover{border-color:var(--red)}
+.opt input,.yn input{position:absolute;opacity:0;pointer-events:none}
+.opt .key{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.opt .txt{padding-top:2px;overflow-wrap:anywhere}
+.opt.sel{background:var(--red-soft);border-color:var(--red)}
+.opt.sel .key{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.opt:has(input:focus-visible),.yn:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.locked .opt,.locked .yn{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.tfs{display:grid;gap:10px}
+.tf{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.tf.ok{border-color:var(--ok)}.tf.bad{border-color:var(--bad)}.tf.skip{border-color:var(--bad);border-style:dashed}
+.tft{overflow-wrap:anywhere}
+.tfb{display:flex;gap:8px;margin-top:8px}
+.yn{border:1px solid var(--line);border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer;min-width:84px;text-align:center}
+.yn:hover{border-color:var(--red)}
+.yn.sel{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.yn.right{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.yn.wrong{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.ans{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ans .text{width:min(220px,100%)}
+.ans .unit{color:var(--muted);font-weight:600}
+textarea.text{min-height:96px;resize:vertical;font-family:inherit}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.92rem;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.fb strong:first-child{font-weight:700}
+.ok>.fb strong:first-child,.tf.ok>.fb strong:first-child{color:var(--ok)}
+.bad>.fb strong:first-child,.skip>.fb strong:first-child{color:var(--bad)}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.status{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--red);transition:width .2s}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 24px;background:var(--red);color:var(--red-ink);cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <p class="tag">Ôn tập · Bài tập tham khảo</p>
+    <h1>Vật Lý 8</h1>
+    <p>Làm bài, nộp để chấm điểm và xem lời giải, rồi bấm Làm lại để luyện thêm bao nhiêu lần cũng được.</p>
+  </div>
+</header>
+
+<div class="in page">
+  <section class="panel">
+    <label class="fl" for="name">Your name</label>
+    <input class="text" id="name" type="text" autocomplete="name" placeholder="Type your full name">
+    <p class="err" id="nameErr" hidden>Hãy nhập họ tên trước khi nộp bài.</p>
+
+    <div class="fgroup">
+      <span class="fl" style="margin:0">Bộ đề</span>
+      <div class="chips" id="setChips"><button type="button" class="fchip" aria-pressed="true">Bài tập tham khảo</button></div>
+    </div>
+    <div class="fgroup">
+      <span class="fl" style="margin:0">Dạng bài</span>
+      <div class="chips" id="typeChips"></div>
+    </div>
+
+    <label class="check" for="shuffle">
+      <input type="checkbox" id="shuffle">
+      <span><b>Shuffle answer choices each attempt</b><small>Trộn thứ tự đáp án mỗi lần làm (áp dụng cho phần trắc nghiệm nhiều lựa chọn)</small></span>
+    </label>
+  </section>
+
+  <section class="panel summary" id="summary" hidden></section>
+
+  <main id="secs" style="display:flex;flex-direction:column;gap:20px;min-width:0"></main>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div>
+      <div class="status" id="status" aria-live="polite">0 / 32 answered</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="btn" id="go" type="button">Submit</button>
+  </div>
+</div>
+
+<script>
+const MCQ=[
+{q:`Moment lực là đại lượng`,o:[`đặc trưng cho tác dụng làm quay vật của lực.`,`đặc trưng cho tác dụng làm vật chuyển động.`,`đặc trưng cho độ mạnh yếu của lực.`,`đặc trưng cho chiều quay của vật quanh trục`],a:0,e:`Moment lực đặc trưng cho tác dụng làm quay vật của lực, bằng tích của lực với cánh tay đòn (khoảng cách từ trục quay đến giá của lực).`},
+{q:`Lực có tác dụng làm cho vật rắn quay quanh một trục khi`,o:[`lực có giá không song song với trục quay và cắt trục quay.`,`lực có giá song song với trục quay.`,`lực có giá cắt trục quay.`,`lực có giá không song song với trục quay và không cắt trục quay.`],a:3,e:`Lực làm vật quay khi giá của lực không song song và không cắt trục quay. Nếu giá của lực cắt trục hoặc song song với trục thì vật không quay.`},
+{q:`Dụng cụ nào sau đây <i>không phải</i> là ứng dụng của đòn bẩy?`,o:[`Dụng cụ khui nắp chai`,`Mái chèo`,`Tua vít`,`Bập bênh`],a:2,e:`Khui nắp chai, mái chèo và bập bênh đều có điểm tựa, lực tác dụng và lực cản nên là đòn bẩy. Tua vít chủ yếu hoạt động như trục quay (bánh xe – trục), không xếp vào ứng dụng của đòn bẩy.`},
+{q:`Đòn bẩy có tác dụng gì?`,o:[`Đòn bẩy chỉ có tác dụng thay đổi hướng của lực.`,`Đòn bẩy có thể thay đổi độ lớn của lực.`,`Đòn bẩy có tác dụng đổi hướng và độ lớn của lực.`,`Đòn bẩy không có tác dụng nào.`],a:2,e:`Đòn bẩy có thể đổi hướng của lực và thay đổi độ lớn của lực, nên đáp án đầy đủ nhất là phương án nói cả hai tác dụng.`},
+{q:`Khối lượng riêng của một chất cho biết điều gì?`,o:[`Khối lượng riêng của một chất cho biết khối lượng của một đơn vị thể tích chất.`,`Khối lượng riêng của một chất cho biết trọng lượng của một vật bất kỳ làm từ chất đó.`,`Khối lượng riêng của một chất cho biết thể tích của một đơn vị khối lượng chất đó.`,`Khối lượng riêng của một chất cho biết khối lượng của một chất.`],a:0,e:`Khối lượng riêng D = m ÷ V, là khối lượng của một đơn vị thể tích (1 m<sup>3</sup> hoặc 1 cm<sup>3</sup>) chất đó.`},
+{q:`Muốn đo khối lượng riêng của các hòn bi thủy tinh, ta cần dùng những dụng cụ gì?`,o:[`Chỉ cần dùng một cái cân.`,`Chỉ cần dùng một cái lực kế.`,`Chỉ cần dùng một cái bình chia độ.`,`Cần dùng một cái cân và một bình chia độ.`],a:3,e:`Dùng cân đo khối lượng m, dùng bình chia độ đo thể tích V (qua thể tích nước dâng lên), rồi tính D = m ÷ V.`},
+{q:`Muốn tăng áp suất thì`,o:[`giảm diện tích mặt bị ép và giảm áp lực theo cùng tỉ lệ.`,`giảm diện tích mặt bị ép và tăng áp lực.`,`tăng diện tích mặt bị ép và tăng áp lực theo cùng tỉ lệ.`,`tăng diện tích mặt bị ép và giảm áp lực.`],a:1,e:`p = F ÷ S. Giảm S và tăng F cùng làm p tăng. Hai phương án đổi S và F cùng tỉ lệ giữ p không đổi, phương án tăng S và giảm F làm p giảm.`},
+{q:`Chọn câu đúng trong các câu sau:`,o:[`Khi đoàn tàu đang chuyển động trên đường nằm ngang thì áp lực có độ lớn bằng lực kéo do đầu tàu tác dụng lên toa tàu.`,`Khi đoàn tàu đang chuyển động trên đường nằm ngang thì áp lực có độ lớn bằng trọng lượng của tàu.`,`Khi đoàn tàu đang chuyển động trên đường nằm ngang thì áp lực có độ lớn bằng lực ma sát giữa tàu và đường ray.`,`Khi đoàn tàu đang chuyển động trên đường nằm ngang thì áp lực có độ lớn bằng cả ba lực trên.`],a:1,e:`Áp lực là lực ép vuông góc với mặt tiếp xúc. Trên đường nằm ngang, áp lực của tàu lên đường ray có độ lớn bằng trọng lượng của tàu. Lực kéo và lực ma sát nằm ngang nên không phải áp lực.`},
+{q:`Một tàu ngầm đang di chuyển dưới biển. Áp kế đặt ở ngoài vỏ tàu chỉ 1500000 N/m<sup>2</sup>, một lúc sau áp kế chỉ 800000 N/m<sup>2</sup>. Nhận xét nào sau đây là đúng?`,o:[`Tàu đang lặn xuống.`,`Tàu đang chuyển động về phía trước theo phương ngang.`,`Tàu đang từ từ nổi lên.`,`Tàu đang chuyển động lùi về phía sau theo phương ngang.`],a:2,e:`Áp suất chất lỏng p = d × h. Áp suất giảm từ 1500000 xuống 800000 N/m<sup>2</sup> nghĩa là độ sâu h giảm, tàu đang nổi lên.`},
+{q:`Hút bớt không khí trong một vỏ hộp đựng sữa bằng giấy, ta thấy vỏ hộp giấy bị bẹp lại vì`,o:[`việc hút mạnh đã làm bẹp hộp.`,`áp suất bên trong hộp tăng lên làm cho hộp bị biến dạng.`,`áp suất bên trong hộp giảm, áp suất khí quyển ở bên ngoài hộp lớn hơn làm nó bẹp.`,`khi hút mạnh làm yếu các thành hộp làm hộp bẹp đi.`],a:2,e:`Hút bớt không khí làm áp suất trong hộp giảm. Áp suất khí quyển bên ngoài lớn hơn nên ép vỏ hộp bẹp lại.`}
+];
+const TF=[
+{q:`Các phát biểu sau khi nói về tác dụng của đòn bẩy đúng hay sai?`,items:[
+ {t:`Đòn bẩy luôn giúp giảm lực kéo hoặc đẩy vật.`,a:0,e:`Đòn bẩy không phải lúc nào cũng giảm lực. Nếu cánh tay đòn của lực tác dụng ngắn hơn cánh tay đòn của lực cản thì lực cần dùng còn lớn hơn.`},
+ {t:`Đòn bẩy luôn giúp tăng lực kéo hoặc đẩy vật.`,a:0,e:`Đòn bẩy không luôn tăng lực. Tùy vị trí điểm tựa mà lực có thể tăng, giảm hoặc chỉ đổi hướng.`},
+ {t:`Đòn bẩy có tác dụng làm thay đổi hướng của lực vào vật.`,a:1,e:`Đòn bẩy có thể đổi hướng của lực, ví dụ đè xuống để nâng vật lên.`},
+ {t:`Dùng đòn bẩy có thể được lợi về lực.`,a:1,e:`Khi cánh tay đòn của lực tác dụng dài hơn cánh tay đòn của lực cản thì được lợi về lực.`}]},
+{q:`Các phát biểu sau khi nói về áp suất đúng hay sai?`,items:[
+ {t:`Áp suất được tính bằng độ lớn của áp lực trên một đơn vị diện tích bị ép.`,a:1,e:`Đúng: p = F ÷ S.`},
+ {t:`Chất lỏng chỉ gây ra áp suất theo một phương nhất định.`,a:0,e:`Chất lỏng gây ra áp suất theo mọi phương lên đáy bình, thành bình và các vật trong lòng nó.`},
+ {t:`Đơn vị của áp suất là Pa hoặc N/m<sup>2</sup>.`,a:1,e:`Đúng: 1 Pa = 1 N/m<sup>2</sup>.`},
+ {t:`Không khí gây ra được áp suất vì không khí có trọng lượng.`,a:1,e:`Đúng: không khí có trọng lượng nên gây ra áp suất khí quyển.`}]},
+{q:`Một khối sắt đặc có thể tích 0,002 m<sup>3</sup>. Khối lượng riêng của sắt là 7800 kg/m<sup>3</sup>.`,items:[
+ {t:`Khối lượng của khối kim loại là 15,6 kg.`,a:1,e:`m = D × V = 7800 × 0,002 = 15,6 kg.`},
+ {t:`Trọng lượng của khối kim loại là 156 N.`,a:1,e:`P = 10 × m = 10 × 15,6 = 156 N.`},
+ {t:`Trọng lượng riêng của khối kim loại là 78000 N/m<sup>3</sup>.`,a:1,e:`d = 10 × D = 10 × 7800 = 78000 N/m<sup>3</sup> (hoặc d = P ÷ V = 156 ÷ 0,002).`},
+ {t:`Nếu cắt khối kim loại thành hai phần bằng nhau thì khối lượng riêng của mỗi phần giảm một nửa.`,a:0,e:`Khối lượng riêng là đặc trưng của chất. Chia đôi vật thì khối lượng và thể tích cùng giảm một nửa nên D không đổi.`}]},
+{q:`Một vật có thể tích 300 cm<sup>3</sup> được nhúng chìm hoàn toàn trong nước. Cho trọng lượng riêng của nước là 10000 N/m<sup>3</sup>.`,items:[
+ {t:`Thể tích phần vật chìm trong nước bằng 0,0003 m<sup>3</sup>.`,a:1,e:`Chìm hoàn toàn nên V chìm = 300 cm<sup>3</sup> = 0,0003 m<sup>3</sup>.`},
+ {t:`Lực đẩy Ác-si-mét tác dụng lên vật bằng 3 N.`,a:1,e:`F<sub>A</sub> = d × V = 10000 × 0,0003 = 3 N.`},
+ {t:`Nếu nhúng vật chìm 2/3 thể tích vật trong dầu có trọng lượng riêng 8000 N/m<sup>3</sup>, lực đẩy Ác-si-mét bằng 2,4 N.`,a:0,e:`V chìm = 2/3 × 0,0003 = 0,0002 m<sup>3</sup>. F<sub>A</sub> = 8000 × 0,0002 = 1,6 N, không phải 2,4 N.`},
+ {t:`Nếu tăng độ sâu nhúng vật trong nước mà thể tích phần chìm không đổi thì lực đẩy Ác-si-mét tăng lên.`,a:0,e:`F<sub>A</sub> = d × V chìm chỉ phụ thuộc trọng lượng riêng của chất lỏng và thể tích phần chìm, không phụ thuộc độ sâu.`}]}
+];
+const SA=[
+{q:`Một khối đá hoa cương dạng hình hộp chữ nhật có kích thước 2,0 m x 3,0 m x 1,5 m. Biết khối lượng riêng của đá hoa cương là D = 2750 kg/m<sup>3</sup>. Hỏi khối đá hoa cương có khối lượng bao nhiêu kilogam?`,a:24750,u:`kg`,e:`V = 2,0 × 3,0 × 1,5 = 9 m<sup>3</sup>. m = D × V = 2750 × 9 = 24750 kg.`},
+{q:`Một vật tác dụng lên mặt sàn một áp suất 17000 N/m<sup>2</sup>. Diện tích của vật tiếp xúc với mặt sàn là 300 cm<sup>2</sup>. Hỏi khối lượng của vật đó là bao nhiêu kilogam?`,a:51,u:`kg`,e:`S = 300 cm<sup>2</sup> = 0,03 m<sup>2</sup>. F = p × S = 17000 × 0,03 = 510 N. Vì F = P = 10m nên m = 510 ÷ 10 = 51 kg.`},
+{q:`Người ta dùng một đòn loại 1 để nâng một vật nặng. Biết OO<sub>2</sub> = 4.OO<sub>1</sub>. Nếu tác dụng vào điểm O<sub>2</sub> một lực có độ lớn 50 N thì độ lớn lực F<sub>1</sub> xuất hiện ở O<sub>1</sub> là bao nhiêu Niu-tơn?`,a:200,u:`N`,e:`Đòn bẩy cân bằng: F<sub>1</sub> × OO<sub>1</sub> = F<sub>2</sub> × OO<sub>2</sub>. Suy ra F<sub>1</sub> = 50 × OO<sub>2</sub> ÷ OO<sub>1</sub> = 50 × 4 = 200 N.`},
+{q:`Cho khối lượng riêng của thủy ngân là 13600 kg/m<sup>3</sup>. Trọng lượng riêng của nước là 10000 N/m<sup>3</sup>. Ở cùng một độ sâu, áp suất của thủy ngân lớn hơn áp suất của nước bao nhiêu lần?`,a:13.6,u:`lần`,e:`Trọng lượng riêng của thủy ngân d = 10 × 13600 = 136000 N/m<sup>3</sup>. Cùng độ sâu thì p = d × h tỉ lệ với d, nên 136000 ÷ 10000 = 13,6 lần.`},
+{q:`Tác dụng một lực 380 N lên pitông nhỏ của một máy ép dùng nước. Diện tích của pittông lớn gấp 50 lần diện tích pittông nhỏ thì lực tác dụng lên pittông lớn là bao nhiêu Niu-tơn?`,a:19000,u:`N`,e:`Áp suất truyền nguyên vẹn: F<sub>1</sub> ÷ S<sub>1</sub> = F<sub>2</sub> ÷ S<sub>2</sub>. Suy ra F<sub>2</sub> = F<sub>1</sub> × S<sub>2</sub> ÷ S<sub>1</sub> = 380 × 50 = 19000 N.`},
+{q:`Một vật có khối lượng 0,42 kg, khối lượng riêng D = 10,5 g/cm<sup>3</sup> được nhúng chìm hoàn toàn trong nước. Tìm lực đẩy Ác-si-mét tác dụng lên vật, cho biết trọng lượng riêng của nước d = 10000 N/m<sup>3</sup>.`,a:0.4,u:`N`,e:`m = 0,42 kg = 420 g. V = m ÷ D = 420 ÷ 10,5 = 40 cm<sup>3</sup> = 0,00004 m<sup>3</sup>. F<sub>A</sub> = d × V = 10000 × 0,00004 = 0,4 N.`}
+];
+const ES=[
+{q:`Có một vật làm bằng kim loại, có khối lượng 850 g; nhúng chìm vật trong một bình tràn đựng nước thì nước tràn ra có thể tích 0,5 lít. Hỏi vật đó có khối lượng riêng là bao nhiêu?`,note:``,sol:`Thể tích vật bằng thể tích nước tràn ra: V = 0,5 lít = 500 cm<sup>3</sup>.<br>Khối lượng riêng: D = m ÷ V = 850 ÷ 500 = 1,7 g/cm<sup>3</sup> = 1700 kg/m<sup>3</sup>.`},
+{q:`Một người nặng 60 kg đứng 2 chân trên mặt đất. Diện tích của mỗi bàn chân tiếp xúc với mặt sàn là 200 cm<sup>2</sup>.`,note:`Trang đề trong ảnh bị cắt ở đây nên chưa thấy câu hỏi chi tiết. Lời giải bên dưới tính áp suất lên mặt đất, vì đó là câu hỏi hợp lý nhất với các dữ kiện này.`,sol:`Áp lực bằng trọng lượng: F = P = 10 × 60 = 600 N.<br>Đứng hai chân: S = 2 × 200 = 400 cm<sup>2</sup> = 0,04 m<sup>2</sup>, nên p = F ÷ S = 600 ÷ 0,04 = 15000 Pa.<br>Nếu co một chân: S = 200 cm<sup>2</sup> = 0,02 m<sup>2</sup>, nên p = 600 ÷ 0,02 = 30000 Pa (gấp đôi).`}
+];
+const SECS=[
+ {id:'mcq',title:'1. Trắc nghiệm nhiều lựa chọn',hint:'Chọn phương án trả lời đúng nhất.',chip:'Trắc nghiệm nhiều lựa chọn'},
+ {id:'tf',title:'2. Trắc nghiệm đúng sai',hint:'Mỗi câu có 4 ý. Chọn Đúng hoặc Sai cho từng ý.',chip:'Trắc nghiệm đúng sai'},
+ {id:'sa',title:'3. Trắc nghiệm trả lời ngắn',hint:'Ghi kết quả bằng số. Dùng dấu phẩy hoặc dấu chấm cho phần thập phân.',chip:'Trắc nghiệm trả lời ngắn'},
+ {id:'es',title:'4. Tự luận',hint:'Tự viết lời giải ra nháp hoặc vào ô bên dưới. Phần này không tính điểm, lời giải mẫu hiện sau khi nộp.',chip:'Tự luận'}
+];
+const LET=['A','B','C','D'],AB='abcd';
+const TF_ITEMS=TF.reduce((s,q)=>s+q.items.length,0);
+const TOTAL=MCQ.length+TF_ITEMS+SA.length;
+const $=s=>document.querySelector(s);
+
+let order=[],mc=[],tf=[],sa=[],es=[],submitted=false,typeFilter='all';
+function fresh(){mc=MCQ.map(()=>null);tf=TF.map(q=>q.items.map(()=>null));sa=SA.map(()=>'');es=ES.map(()=>'');}
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function makeOrder(){const sh=$('#shuffle').checked;order=MCQ.map(q=>{const idx=q.o.map((_,i)=>i);return sh?shuffle(idx):idx;});}
+
+function parseNum(s){
+  s=String(s).replace(/[\s\u00a0]/g,'');
+  if(!s)return null;
+  if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
+  s=s.replace(',','.');
+  if(!/^-?\d*\.?\d+$/.test(s))return null;
+  const n=Number(s);return isFinite(n)?n:null;
+}
+function saOk(i){const n=parseNum(sa[i]);if(n===null)return false;const a=SA[i].a;return Math.abs(n-a)<=Math.abs(a)*0.001;}
+function fmt(n){return String(n).replace('.',',').replace(/\B(?=(\d{3})+(?!\d)(?!,))/g,m=>m);}
+
+function build(){
+  const lock=submitted?' locked':'';
+  let h='';
+  // MCQ
+  h+=secHead('mcq')+MCQ.map((q,i)=>{
+    const a=mc[i];const cls=submitted?(a===null?'skip':a===q.a?'ok':'bad'):'';
+    const opts=order[i].map((oi,k)=>{
+      let c='opt';if(a===oi)c+=' sel';
+      if(submitted){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong';}
+      return `<label class="${c}"><input type="radio" name="m${i}" value="${oi}"${a===oi?' checked':''}${submitted?' disabled':''}><span class="key">${LET[k]}</span><span class="txt">${q.o[oi]}</span></label>`;
+    }).join('');
+    let fb='';
+    if(submitted){const key=LET[order[i].indexOf(q.a)];
+      fb=`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Đáp án đúng: <b>${key}</b>. `:`<strong>Chưa trả lời.</strong> Đáp án đúng: <b>${key}</b>. `}${q.e}</div>`;}
+    return `<article class="q ${cls}${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="opts">${opts}</div>${fb}</article>`;
+  }).join('')+'</section>';
+  // TF
+  h+=secHead('tf')+TF.map((q,i)=>{
+    const items=q.items.map((it,k)=>{
+      const v=tf[i][k];const cls=submitted?(v===null?'skip':v===it.a?'ok':'bad'):'';
+      const btn=(val,label)=>{let c='yn';if(v===val)c+=' sel';
+        if(submitted){if(val===it.a)c+=' right';else if(v===val)c+=' wrong';}
+        return `<label class="${c}"><input type="radio" name="t${i}_${k}" value="${val}"${v===val?' checked':''}${submitted?' disabled':''}>${label}</label>`;};
+      const fb=submitted?`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Ý này là <b>${it.a?'Đúng':'Sai'}</b>. `:`<strong>Chưa trả lời.</strong> Ý này là <b>${it.a?'Đúng':'Sai'}</b>. `}${it.e}</div>`:'';
+      return `<div class="tf ${cls}"><div class="tft"><b>${AB[k]})</b> ${it.t}</div><div class="tfb">${btn(1,'Đúng')}${btn(0,'Sai')}</div>${fb}</div>`;
+    }).join('');
+    return `<article class="q${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="tfs">${items}</div></article>`;
+  }).join('')+'</section>';
+  // SA
+  h+=secHead('sa')+SA.map((q,i)=>{
+    const cls=submitted?(sa[i].trim()===''?'skip':saOk(i)?'ok':'bad'):'';
+    let fb='';
+    if(submitted){const shown=fmt(q.a);
+      fb=`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Đáp án đúng: <b>${shown} ${q.u}</b>. `:`<strong>Chưa trả lời.</strong> Đáp án đúng: <b>${shown} ${q.u}</b>. `}${q.e}</div>`;}
+    return `<article class="q ${cls}${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="ans"><input class="text" id="s${i}" data-sa="${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="Kết quả" value="${sa[i].replace(/"/g,'&quot;')}"${submitted?' disabled':''} aria-label="Kết quả câu ${i+1}"><span class="unit">${q.u}</span></div>${fb}</article>`;
+  }).join('')+'</section>';
+  // ES
+  h+=secHead('es')+ES.map((q,i)=>{
+    const sol=submitted?`<div class="fb"><strong>Lời giải mẫu.</strong><br>${q.sol}</div>`:'';
+    return `<article class="q${lock}"><div class="no">${i===0?'Câu 1':'Bài 2'}</div><p class="stem">${q.q}</p>${q.note?`<p class="note">${q.note}</p>`:''}<textarea class="text" data-es="${i}" placeholder="Viết lời giải của bạn (không bắt buộc)"${submitted?' disabled':''} aria-label="Lời giải ${i===0?'câu 1':'bài 2'}">${es[i].replace(/</g,'&lt;')}</textarea>${sol}</article>`;
+  }).join('')+'</section>';
+  $('#secs').innerHTML=h;
+  applyFilter();
+}
+function secHead(id){const s=SECS.find(x=>x.id===id);return `<section class="sec" data-sec="${id}"><h2>${s.title}</h2><p class="hint">${s.hint}</p>`;}
+function applyFilter(){
+  document.querySelectorAll('.sec').forEach(el=>{el.hidden=!(typeFilter==='all'||typeFilter===el.dataset.sec);});
+  document.querySelectorAll('#typeChips .fchip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===typeFilter?'true':'false'));
+}
+function buildChips(){
+  const cnt={mcq:MCQ.length,tf:TF.length,sa:SA.length,es:ES.length};
+  $('#typeChips').innerHTML=`<button type="button" class="fchip" data-t="all">Tất cả</button>`+SECS.map(s=>`<button type="button" class="fchip" data-t="${s.id}">${s.chip} (${cnt[s.id]})</button>`).join('');
+}
+function answered(){
+  return mc.filter(a=>a!==null).length+tf.reduce((s,r)=>s+r.filter(a=>a!==null).length,0)+sa.filter(s=>s.trim()!=='').length;
+}
+function grade(){
+  const r={mcq:0,tf:0,sa:0};
+  MCQ.forEach((q,i)=>{if(mc[i]===q.a)r.mcq++;});
+  TF.forEach((q,i)=>q.items.forEach((it,k)=>{if(tf[i][k]===it.a)r.tf++;}));
+  SA.forEach((q,i)=>{if(saOk(i))r.sa++;});
+  return r;
+}
+function updateStatus(){
+  if(submitted){const g=grade();const s=g.mcq+g.tf+g.sa;$('#status').textContent=`Score ${s} / ${TOTAL}`;$('#fill').style.width=(s/TOTAL*100)+'%';}
+  else{const n=answered();$('#status').textContent=`${n} / ${TOTAL} answered`;$('#fill').style.width=(n/TOTAL*100)+'%';}
+}
+function submit(){
+  const name=$('#name').value.trim();
+  if(!name){$('#nameErr').hidden=false;$('#name').focus();window.scrollTo({top:0,behavior:'smooth'});return;}
+  $('#nameErr').hidden=true;
+  submitted=true;
+  const g=grade(),s=g.mcq+g.tf+g.sa;
+  const safe=name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#summary').innerHTML=`<p class="who">Kết quả của ${safe}</p><div class="score">${s}<span> / ${TOTAL} điểm</span></div><p class="who" style="margin-top:6px">Quy đổi thang 10: <b>${(s/TOTAL*10).toFixed(2).replace('.',',')}</b>. Tự luận không tính điểm, hãy đối chiếu với lời giải mẫu.</p>
+  <div class="break"><div>Nhiều lựa chọn<b>${g.mcq} / ${MCQ.length}</b></div><div>Đúng sai (từng ý)<b>${g.tf} / ${TF_ITEMS}</b></div><div>Trả lời ngắn<b>${g.sa} / ${SA.length}</b></div></div>`;
+  $('#summary').hidden=false;
+  $('#go').textContent='Làm lại';
+  build();updateStatus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function retry(){
+  submitted=false;fresh();makeOrder();
+  $('#summary').hidden=true;$('#go').textContent='Submit';
+  build();updateStatus();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('#secs').addEventListener('change',e=>{
+  const t=e.target;if(submitted||t.type!=='radio')return;
+  if(t.name[0]==='m'){const i=+t.name.slice(1);mc[i]=+t.value;
+    t.closest('.opts').querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  else{const [i,k]=t.name.slice(1).split('_').map(Number);tf[i][k]=+t.value;
+    t.closest('.tfb').querySelectorAll('.yn').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  updateStatus();
+});
+$('#secs').addEventListener('input',e=>{
+  if(submitted)return;
+  if(e.target.dataset.sa!==undefined){sa[+e.target.dataset.sa]=e.target.value;updateStatus();}
+  else if(e.target.dataset.es!==undefined){es[+e.target.dataset.es]=e.target.value;}
+});
+$('#typeChips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;typeFilter=b.dataset.t;applyFilter();});
+$('#go').addEventListener('click',()=>submitted?retry():submit());
+$('#name').addEventListener('input',()=>{$('#nameErr').hidden=true;});
+$('#shuffle').addEventListener('change',()=>{
+  try{localStorage.setItem('vl8-shuffle',$('#shuffle').checked?'1':'0');}catch(_){}
+  if(!submitted){makeOrder();build();}
+});
+
+try{$('#shuffle').checked=localStorage.getItem('vl8-shuffle')==='1';}catch(_){}
+fresh();makeOrder();buildChips();build();updateStatus();
+</script>
+
+</body></html>
